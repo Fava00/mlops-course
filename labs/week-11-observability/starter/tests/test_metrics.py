@@ -45,9 +45,6 @@ def samples(registry: CollectorRegistry, name: str) -> dict[tuple, float]:
 
 
 # ── The cardinality decision ─────────────────────────────────────────────────
-
-
-@pytest.mark.skip(reason="Exercise 1: return the route template in route_label")
 def test_the_route_label_is_the_template_not_the_path(client, registry):
     """Three model names in the URL give one time series, because the label is the template."""
     for name in ("diabetes", "diabetes-canary", "some-other-name"):
@@ -68,8 +65,6 @@ def test_the_route_label_is_the_template_not_the_path(client, registry):
     assert dict(next(iter(v1_series)))["route"] == "/v1/models/{model_name}:predict"
     assert samples(registry, "http_requests_total")[next(iter(v1_series))] == 3
 
-
-@pytest.mark.skip(reason="Exercise 1: return the route template in route_label")
 def test_an_unmatched_path_collapses_to_one_label_value(client, registry):
     """Every 404 path gets the same route label, so scanners cannot add series."""
     for index in range(5):
@@ -110,9 +105,6 @@ def test_buckets_are_sorted_and_bounded():
 
 
 # ── What the middleware measures ─────────────────────────────────────────────
-
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_metrics_endpoint_does_not_count_itself(client, registry):
     """Prometheus scrapes forever, so counting the scrape would add a floor to every RPS graph."""
     for _ in range(3):
@@ -126,8 +118,6 @@ def test_metrics_endpoint_does_not_count_itself(client, registry):
         "thermometer is measuring itself"
     )
 
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_a_successful_prediction_moves_four_metrics(client, registry):
     """One request, four observations, and each answers a different question."""
     assert client.post("/predict", json=PROBE_PATIENT).status_code == 200
@@ -144,8 +134,6 @@ def test_a_successful_prediction_moves_four_metrics(client, registry):
 
     assert samples(registry, "model_prediction_score_count")[()] == 1
 
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_a_contract_violation_is_counted_by_check_name(client, registry):
     """A 422 is counted by check name and is not recorded as a server error."""
     response = client.post("/predict", json={**PROBE_PATIENT, "glucose": 0.0})
@@ -165,8 +153,6 @@ def test_a_contract_violation_is_counted_by_check_name(client, registry):
         "a contract rejection must not be recorded as a server error"
     )
 
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_in_flight_returns_to_zero(client, registry):
     """The gauge goes back to 0, so the decrement is in a `finally`."""
     for _ in range(5):
@@ -197,9 +183,6 @@ def test_no_label_value_is_none_shaped(client, registry):
 
 
 # ── The wire format ──────────────────────────────────────────────────────────
-
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_the_exposition_format_is_what_prometheus_expects(client):
     """The body comes from the library's `generate_latest()`, not from an f-string."""
     client.post("/predict", json=PROBE_PATIENT)
@@ -220,8 +203,6 @@ def test_the_exposition_format_is_what_prometheus_expects(client):
     assert 'http_request_duration_seconds_bucket{' in body
     assert 'le="+Inf"' in body
 
-
-@pytest.mark.skip(reason="Exercise 1: record the requests in metrics.py and api.py")
 def test_the_bucket_label_renders_the_declared_boundary_exactly(client, registry):
     """Prometheus compares label values as strings, so `0.25` and `0.250` are different series."""
     client.post("/predict", json=PROBE_PATIENT)

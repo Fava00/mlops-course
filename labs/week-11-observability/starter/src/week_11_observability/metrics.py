@@ -89,16 +89,9 @@ def build_metrics(registry: CollectorRegistry | None = None) -> dict[str, Any]:
 
 
 def route_label(request: Any) -> str:
-    """The label value for a request's path.
-
-    TODO(student) Exercise 1: return the route template instead of the raw
-    path. Starlette leaves the matched route in `request.scope["route"]`, and
-    its `path` attribute is the pattern from the decorator, such as
-    `/v1/models/{model_name}:predict`. A request that matched no route has no
-    `route` in its scope: return UNMATCHED_ROUTE for it.
-    Reference: https://www.starlette.io/routing/
-    """
-    return request.url.path
+    """Return the route template instead of the raw path."""
+    route = request.scope.get("route")
+    return route.path_format if route is not None else UNMATCHED_ROUTE
 
 
 def make_middleware(
@@ -129,12 +122,16 @@ def make_middleware(
             # Read after call_next: Starlette sets scope["route"] during routing.
             route = route_label(request)
 
-            # TODO(student) Exercise 1: record the request in two metrics.
-            # Increment `metrics["requests"]` with its labels method, route and
-            # status (as a string). Observe `elapsed` on `metrics["latency"]`
-            # with its labels method and route. The declarations in
-            # build_metrics() above list the label names.
-            # Reference: https://prometheus.github.io/client_python/instrumenting/labels/
+            metrics["requests"].labels(
+                method=request.method,
+                route=route,
+                status=str(status),
+            ).inc()
+
+            metrics["latency"].labels(
+                method=request.method,
+                route=route,
+            ).observe(elapsed)
 
             logger.info(
                 json.dumps(

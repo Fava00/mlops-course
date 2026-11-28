@@ -9,16 +9,16 @@ stages:
       size: 31750
     - path: src/week_11_observability/pipeline.py
       hash: md5
-      md5: 306280c0c32350a83ec60c1bbb7f1e4a
-      size: 22202
+      md5: 21b03a997fc50b8e7a63b5df7df2c248
+      size: 14423
     - path: src/week_11_observability/schemas.py
       hash: md5
-      md5: c67217e8dc1213dfa7083962f7ef9349
-      size: 10115
+      md5: 9f9749c78966e1e868b807795c142ea6
+      size: 5045
     - path: src/week_11_observability/validation.py
       hash: md5
-      md5: 54bb40cd9f2de6f1323f6b33f2b50d8b
-      size: 8983
+      md5: df73aca90610ee8a301445b77256aed6
+      size: 5841
     outs:
     - path: reports/validation.json
       hash: md5
@@ -37,12 +37,12 @@ stages:
       size: 564
     - path: src/week_11_observability/data.py
       hash: md5
-      md5: d149ac231f61e375573cfae490b5150e
-      size: 3311
+      md5: abf5360a2d3eb44d8d7227890754e1e6
+      size: 2342
     - path: src/week_11_observability/pipeline.py
       hash: md5
-      md5: 306280c0c32350a83ec60c1bbb7f1e4a
-      size: 22202
+      md5: 21b03a997fc50b8e7a63b5df7df2c248
+      size: 14423
     params:
       params.yaml:
         prepare.test_size: 0.25
@@ -65,24 +65,24 @@ stages:
       size: 23818
     - path: src/week_11_observability/dvc_link.py
       hash: md5
-      md5: 1bb4d0f1423b862cd773b35cf71d1c60
-      size: 4461
+      md5: fcc9e402e02b5981e69ad91f07aa8187
+      size: 2497
     - path: src/week_11_observability/model.py
       hash: md5
-      md5: 11d9da4a55d1c10c194ffc238cc446b8
-      size: 5437
+      md5: 6fb7c3c333c1a37133d264d42a88a1e3
+      size: 3158
     - path: src/week_11_observability/pipeline.py
       hash: md5
-      md5: 306280c0c32350a83ec60c1bbb7f1e4a
-      size: 22202
+      md5: 21b03a997fc50b8e7a63b5df7df2c248
+      size: 14423
     - path: src/week_11_observability/schemas.py
       hash: md5
-      md5: c67217e8dc1213dfa7083962f7ef9349
-      size: 10115
+      md5: 9f9749c78966e1e868b807795c142ea6
+      size: 5045
     - path: src/week_11_observability/validation.py
       hash: md5
-      md5: 54bb40cd9f2de6f1323f6b33f2b50d8b
-      size: 8983
+      md5: df73aca90610ee8a301445b77256aed6
+      size: 5841
     params:
       params.yaml:
         random_seed: 42
@@ -94,11 +94,11 @@ stages:
     outs:
     - path: models/mlflow_run_id.json
       hash: md5
-      md5: 0575eb372ab52c3c9c39650db36b3460
-      size: 82
+      md5: d8d778c02be5e47c081a930102210531
+      size: 46
     - path: models/model.pkl
       hash: md5
-      md5: f6f7d2832bfbd795008dfc54b4be0347
+      md5: e1777109016ab4292f95927ed9827194
       size: 2273
   evaluate:
     cmd: uv run python src/main.py evaluate
@@ -109,36 +109,36 @@ stages:
       size: 8041
     - path: models/mlflow_run_id.json
       hash: md5
-      md5: 0575eb372ab52c3c9c39650db36b3460
-      size: 82
+      md5: d8d778c02be5e47c081a930102210531
+      size: 46
     - path: models/model.pkl
       hash: md5
-      md5: f6f7d2832bfbd795008dfc54b4be0347
+      md5: e1777109016ab4292f95927ed9827194
       size: 2273
     - path: src/week_11_observability/evaluation.py
       hash: md5
-      md5: 5f1e607e877554fed2a90321d626b87d
-      size: 11239
+      md5: 1d637aecd556e518e0217b3ccbdf286c
+      size: 8269
     - path: src/week_11_observability/fairness.py
       hash: md5
-      md5: 70b661f14b99ac29c2b0e85316bbe9f9
-      size: 5261
+      md5: c8c7e52a9c7370cd00702ab91e1a4efb
+      size: 5151
     - path: src/week_11_observability/model.py
       hash: md5
-      md5: 11d9da4a55d1c10c194ffc238cc446b8
-      size: 5437
+      md5: 6fb7c3c333c1a37133d264d42a88a1e3
+      size: 3158
     - path: src/week_11_observability/pipeline.py
       hash: md5
-      md5: 306280c0c32350a83ec60c1bbb7f1e4a
-      size: 22202
+      md5: 21b03a997fc50b8e7a63b5df7df2c248
+      size: 14423
     - path: src/week_11_observability/schemas.py
       hash: md5
-      md5: c67217e8dc1213dfa7083962f7ef9349
-      size: 10115
+      md5: 9f9749c78966e1e868b807795c142ea6
+      size: 5045
     - path: src/week_11_observability/validation.py
       hash: md5
-      md5: 54bb40cd9f2de6f1323f6b33f2b50d8b
-      size: 8983
+      md5: df73aca90610ee8a301445b77256aed6
+      size: 5841
     params:
       params.yaml:
         evaluation:
@@ -203,20 +203,20 @@ stages:
       size: 4975
     - path: models/mlflow_run_id.json
       hash: md5
-      md5: 0575eb372ab52c3c9c39650db36b3460
-      size: 82
+      md5: d8d778c02be5e47c081a930102210531
+      size: 46
     - path: src/week_11_observability/baseline.py
       hash: md5
-      md5: 5b9e353b2ce722025c536aa9ec31b8cf
-      size: 5729
+      md5: 321fd130ad5839bed21069bb63740f67
+      size: 3465
     - path: src/week_11_observability/gates.py
       hash: md5
-      md5: c31dc20530abd4f6b5661f25c266061f
-      size: 19157
+      md5: a1a89453232969b9f8b94191381ac58d
+      size: 14572
     - path: src/week_11_observability/pipeline.py
       hash: md5
-      md5: 306280c0c32350a83ec60c1bbb7f1e4a
-      size: 22202
+      md5: 21b03a997fc50b8e7a63b5df7df2c248
+      size: 14423
     params:
       params.yaml:
         acceptance:
